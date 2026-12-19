@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f7f4">
+<title>声で解く｜適性検査トレーナー</title>
+<style>
+:root{--bg:#f7f7f4;--ink:#191b1d;--muted:#71757a;--line:#e2e3df;--card:#fff;--accent:#315c47;--soft:#edf3ee;--alert:#fff4e5;--alertink:#76511c}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif}header{max-width:1040px;margin:auto;padding:30px 24px 22px;display:flex;justify-content:space-between;align-items:center}.logo{font-size:12px;letter-spacing:.13em;font-weight:800;color:var(--accent)}h1{font-size:28px;letter-spacing:-.04em;margin:8px 0 0}.header-note{font-size:12px;color:var(--muted)}main{max-width:1040px;margin:auto;padding:0 24px 52px;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px}.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:25px;box-shadow:0 8px 24px #1e2b2008}.label{font-size:12px;font-weight:750;color:var(--muted);margin-bottom:10px}.input{width:100%;min-height:145px;resize:vertical;border:1px solid var(--line);background:#fbfbfa;border-radius:12px;padding:15px;font:16px/1.8 inherit;outline:none}.input:focus{border-color:#8fa998;box-shadow:0 0 0 3px #315c4717}.input::placeholder{color:#a0a39f}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}button{font:inherit;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);padding:11px 14px;font-weight:700;cursor:pointer}button:hover{border-color:#a8b7ad}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--accent);border-color:var(--accent);color:#fff}.mic{display:flex;align-items:center;gap:8px}.mic.on{background:#fff0ef;border-color:#e2b2ac;color:#8d3027}.mic-icon{width:9px;height:9px;border-radius:50%;background:#aeb3ae}.mic.on .mic-icon{background:#d6473a;animation:pulse 1s infinite}@keyframes pulse{50%{box-shadow:0 0 0 5px #d6473a25}}.status{margin:13px 0 0;border-radius:10px;background:#f4f5f2;padding:11px 13px;font-size:12px;line-height:1.7;color:#505650}.status.warn{background:var(--alert);color:var(--alertink)}.status.good{background:var(--soft);color:var(--accent)}.hr{border:0;border-top:1px solid var(--line);margin:22px 0}.result-title{font-size:12px;font-weight:750;color:var(--muted);margin-bottom:9px}.result{background:var(--soft);border-radius:12px;padding:17px;font-size:20px;line-height:1.6;font-weight:800;color:#234532;min-height:66px}.result.blank{background:#f5f5f3;color:#858984;font-size:14px;font-weight:500}.steps{white-space:pre-wrap;font-size:14px;line-height:1.8;color:#555d57;margin-top:12px}.side h2{font-size:15px;margin:0 0 6px}.side p{font-size:12px;line-height:1.7;color:var(--muted);margin:0 0 13px}.example{width:100%;text-align:left;margin:0 0 8px;padding:11px 12px}.example strong{display:block;font-size:12px}.example span{display:block;font-weight:450;font-size:11px;line-height:1.5;color:var(--muted);margin-top:3px}.small{font-size:11px;color:var(--muted);line-height:1.7;margin-top:13px}.how{margin-top:16px;padding:12px;border-radius:10px;background:#f5f5f2;font-size:11px;color:#555d57;line-height:1.75}.footer{max-width:1040px;margin:-36px auto 0;padding:0 24px 28px;color:var(--muted);font-size:10px}@media(max-width:740px){header{padding:22px 16px 18px;align-items:flex-start}h1{font-size:23px}.header-note{max-width:118px;text-align:right;line-height:1.5}main{padding:0 14px 44px;grid-template-columns:1fr}.panel{padding:19px}.footer{margin:0;padding:0 16px 24px}}
+</style>
+</head>
+<body>
+<header><div><div class="logo">VOICE PRACTICE / 01</div><h1>声で解く、適性問題</h1></div><div class="header-note">話すと文字になり<br>答えと解き方が出ます</div></header>
+<main>
+<section class="panel">
+<div class="label">問題文</div>
+<textarea id="question" class="input" placeholder="マイクを押して問題を話すか、ここに入力してください。&#10;例：時速4キロで6キロ進むには何時間かかりますか？"></textarea>
+<div class="actions"><button id="mic" class="mic"><i class="mic-icon"></i><span id="micLabel">🎙 音声入力</span></button><button id="solve" class="primary">答えを見る</button><button id="clear">消去</button></div>
+<div id="status" class="status" role="status" aria-live="polite">音声入力の対応状況を確認しています…</div>
+<hr class="hr"><div class="result-title">答え</div><div id="result" class="result blank">問題を入力すると、答えがここに表示されます。</div><div id="steps" class="steps"></div>
+</section>
+<aside class="panel side"><h2>すぐ試せる例題</h2><p>選ぶと問題と答えが表示されます。</p>
+<button class="example" data-question="時速4キロで6キロ進むには何時間かかりますか？"><strong>速さと時間</strong><span>時速4km、距離6km。時間は？</span></button>
+<button class="example" data-question="3人で6日かかる仕事を6人ですると何日かかりますか？"><strong>必要日数</strong><span>3人で6日、6人なら何日？</span></button>
+<button class="example" data-question="AはBより前、CはBより後ろです。A、B、Cの順番は？"><strong>並び替え</strong><span>前後の条件から順番を決める</span></button>
+<button class="example" data-question="時速60キロで150キロ走ると何時間かかりますか？"><strong>速さと時間</strong><span>時速60km、距離150km。時間は？</span></button>
+<div class="how"><b>音声が使えない場合</b><br>音声認識はChrome / Edgeの対応環境で利用できます。マイクボタンを押して許可してください。アプリ内ブラウザで非対応と表示されたら、このHTMLをChromeまたはEdgeで開いてください。</div>
+<div class="small">音声認識に対応しないブラウザでは、問題文を入力して利用できます。話した内容の認識にはブラウザの音声サービスが使われることがあります。</div>
+</aside>
+</main><div class="footer">回答は入力された条件を使った練習用の簡易解答です。問題文の認識結果を確認してからお使いください。</div>
+<script>
+(()=>{
+const q=document.querySelector('#question'), result=document.querySelector('#result'), steps=document.querySelector('#steps'), status=document.querySelector('#status'), mic=document.querySelector('#mic'), micLabel=document.querySelector('#micLabel');
+const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+function setStatus(message,type=''){status.textContent=message;status.className='status '+type}
+function answer(text,detail){result.textContent=text;result.classList.remove('blank');steps.textContent=detail||''}
+function nums(s){const ascii=s.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248));return [...ascii.matchAll(/\d+(?:\.\d+)?/g)].map(m=>+m[0])}
+function fmt(n){return Number.isFinite(n)?(Number.isInteger(n)?String(n):String(Math.round(n*100)/100)):'計算できません'}
+function solve(){const text=q.value.trim();if(!text){answer('問題文を入力してください。','');q.focus();return}const n=nums(text), t=text.replace(/\s/g,'');
+// Work-rate: first group count and days, then new worker count.
+if(/何日/.test(t)&&n.length>=3&&/(人|作業|仕事|日)/.test(t)){
+ let p=n[0],d=n[1],p2=n[2],total=p*d,x=total/p2;
+ answer(fmt(x)+'日',`仕事量は人数×日数で一定です。\n${p}人 × ${d}日 = ${total}人日\n${total}人日 ÷ ${p2}人 = ${fmt(x)}日`);return
+}
+// Speed, distance and time. Recognize spoken unit names converted by the browser.
+if(n.length>=2&&/(時速|分速|秒速|キロ毎時|km\/h)/i.test(t)&&/(何時間|何分|何秒|かかる)/.test(t)){
+ const unit=/分速/.test(t)?'分':/秒速/.test(t)?'秒':'時間';let x=n[1]/n[0];answer(fmt(x)+unit,`時間 = 距離 ÷ 速さ\n${fmt(n[1])} ÷ ${fmt(n[0])} = ${fmt(x)}${unit}`);return
+}
+// Ordering relationships written as A is before/after B.
+if(/並|順番|順序|前|後ろ/.test(t)){
+ const letters=[...new Set((text.match(/[A-ZＡ-Ｚ]/gi)||[]).map(x=>x.toUpperCase()))], edges=[];
+ for(const m of text.matchAll(/([A-ZＡ-Ｚ])\s*は\s*([A-ZＡ-Ｚ])\s*より\s*(前|先)/gi))edges.push([m[1].toUpperCase(),m[2].toUpperCase()]);
+ for(const m of text.matchAll(/([A-ZＡ-Ｚ])\s*は\s*([A-ZＡ-Ｚ])\s*より\s*(後ろ|後)/gi))edges.push([m[2].toUpperCase(),m[1].toUpperCase()]);
+ // Also accept compact spoken examples like AはBより前.
+ if(edges.length){let left=[...letters],order=[];while(left.length){let v=left.find(x=>!edges.some(([a,b])=>b===x&&left.includes(a)));if(!v)break;order.push(v);left=left.filter(x=>x!==v)}if(!left.length){answer('並び順：'+order.join(' → '),'条件を「前にいる人 → 後ろにいる人」に整理しました。'+edges.map(([a,b])=>`${a}は${b}より前`).join('。')+'。');return}}
+ answer('条件だけでは順番を決められません。','登場人物ごとに「誰より前／後ろか」を入力してください。条件が複数ある場合は、すべての条件を話してください。');return
+}
+answer('この形式はまだ自動で解けません。','速さは「時速○キロで○キロ進む時間」、日数は「○人で○日、△人なら何日」の形で入力してください。認識された問題文も確認できます。')}
+
+document.querySelector('#solve').addEventListener('click',solve);
+document.querySelectorAll('.example').forEach(b=>b.addEventListener('click',()=>{q.value=b.dataset.question;solve();setStatus('例題を表示しました。','good')}));
+document.querySelector('#clear').addEventListener('click',()=>{q.value='';result.textContent='問題を入力すると、答えがここに表示されます。';result.classList.add('blank');steps.textContent='';setStatus('入力を消去しました。');q.focus()});
+if(!Speech){mic.disabled=true;micLabel.textContent='音声入力は非対応';setStatus('このブラウザは音声認識に対応していません。ChromeまたはEdgeでこのファイルを開いてください。問題文の手入力は使えます。','warn')}
+else{
+ const rec=new Speech();rec.lang='ja-JP';rec.continuous=false;rec.interimResults=true;rec.maxAlternatives=1;let running=false;
+ mic.addEventListener('click',()=>{if(running){rec.stop();return}try{rec.start()}catch(e){setStatus('音声入力を開始できませんでした。ページを再読み込みして、マイク許可を確認してください。','warn')}});
+ rec.onstart=()=>{running=true;mic.classList.add('on');micLabel.textContent='聞き取り中… 停止';setStatus('問題を続けて話してください。認識した文字は入力欄に表示されます。','good')};
+ rec.onresult=e=>{let final='',interim='';for(let i=0;i<e.results.length;i++){if(e.results[i].isFinal)final+=e.results[i][0].transcript;else interim+=e.results[i][0].transcript}q.value=final+interim;if(final.trim())solve()};
+ rec.onerror=e=>{const m={'not-allowed':'マイクが許可されていません。ブラウザのアドレスバー横の設定で、このページのマイクを許可してください。','service-not-allowed':'このページから音声認識を利用できません。ChromeまたはEdgeで開き直してください。','audio-capture':'マイクが見つかりません。端末のマイク設定と接続を確認してください。','no-speech':'声を検出できませんでした。マイクに向かってもう一度話してください。','network':'音声認識サービスに接続できません。ネット接続を確認して再試行してください。','language-not-supported':'日本語音声認識が利用できません。ChromeまたはEdgeの最新版をお試しください。'};setStatus(m[e.error]||`音声認識エラー（${e.error}）。マイク許可を確認してください。`,'warn')};
+ rec.onend=()=>{running=false;mic.classList.remove('on');micLabel.textContent='🎙 音声入力';if(q.value.trim())solve()};
+}
+})();
+</script>
+</body>
+</html>
