@@ -62,6 +62,7 @@ document.querySelectorAll('.example').forEach(b=>b.addEventListener('click',()=>
 document.querySelector('#clear').addEventListener('click',()=>{q.value='';result.textContent='問題を入力すると、答えがここに表示されます。';result.classList.add('blank');steps.textContent='';setStatus('入力を消去しました。');q.focus()});
 if(!Speech){mic.disabled=true;micLabel.textContent='音声入力は非対応';setStatus('このブラウザは音声認識に対応していません。ChromeまたはEdgeでこのファイルを開いてください。問題文の手入力は使えます。','warn')}
 else{
+ setStatus('音声入力を使うには、マイクボタンを押してブラウザのマイク使用を許可してください。','');
  const rec=new Speech();rec.lang='ja-JP';rec.continuous=false;rec.interimResults=true;rec.maxAlternatives=1;let running=false;
  mic.addEventListener('click',()=>{if(running){rec.stop();return}try{rec.start()}catch(e){setStatus('音声入力を開始できませんでした。ページを再読み込みして、マイク許可を確認してください。','warn')}});
  rec.onstart=()=>{running=true;mic.classList.add('on');micLabel.textContent='聞き取り中… 停止';setStatus('問題を続けて話してください。認識した文字は入力欄に表示されます。','good')};
